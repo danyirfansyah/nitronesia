@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Nitronesia</title>
+<meta name="description" content="Nitronesia: game balap 3D di browser dengan lima pet satwa Nusantara, sepuluh sirkuit, dan enam kendaraan. Gratis, tanpa login.">
+<meta property="og:title" content="Nitronesia">
+<meta property="og:description" content="Game balap 3D di browser. Lima pet, sepuluh sirkuit, tanpa login.">
+<link rel="icon" type="image/webp" href="img/face-siu.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#hero">Nitronesia</a>
+  <nav><i id="glide"></i><a href="#sirkuit">Balapan</a><a href="#geng">Geng</a><a href="#rumah">Rumah Pet</a><a href="#komik">Komik</a></nav>
+  <button class="mus" title="Musik santai"><i></i><i></i><i></i><i></i><span>Musik</span></button>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button data-l="id" lang="id" title="Bahasa Indonesia">ID</button><button data-l="en" lang="en" title="English">EN</button></div>
+  <button class="cta" data-play>Main <span>sekarang</span></button>
+</header>
+
+<main>
+<section id="hero">
+  <canvas id="gl" aria-label="Planet kecil berputar dengan lima pet balapan di atasnya"></canvas>
+  <div class="in">
+    <h1 aria-label="Nitronesia"><i>N</i><i>i</i><i>t</i><i>r</i><i>o</i><i>n</i><i>e</i><i>s</i><i>i</i><i>a</i></h1>
+    <p>Lima pet, sepuluh sirkuit, dan satu toples kerupuk yang diperebutkan.</p>
+    <div class="row"><button class="big" data-play>Main sebagai tamu</button><small>Langsung main. Tanpa akun, tanpa login.</small></div>
+  </div>
+  <p id="nogl" hidden>Browser ini tidak mendukung WebGL, jadi game 3D-nya belum bisa jalan. Coba Chrome, Edge, Firefox, atau Safari terbaru.</p>
+</section>
+
+<section id="sirkuit">
+  <div class="head"><div><h2>Sepuluh sirkuit, tidak ada yang normal</h2><p>Pilih satu, lalu langsung gas.</p></div><div class="arr"><button id="prev" aria-label="Sirkuit sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Sirkuit berikutnya"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
+  <ul id="tracks"></ul>
+  <div class="gear">
+    <div><h3>Enam kendaraan</h3><ul id="rides"></ul></div>
+    <div><h3>Lima senjata dari dapur</h3><ul id="items"></ul></div>
+  </div>
+</section>
+
+<section id="geng">
+  <h2>Geng Nitronesia</h2>
+  <p class="lead">Lima satwa Nusantara yang tidak pernah sepakat soal apa pun, kecuali balapan.</p>
+  <ul id="geng-list"></ul>
+</section>
+
+<section id="rumah">
+  <div id="stage"><canvas id="hcv" aria-label="Pet 3D, geser untuk memutar, ketuk untuk menyapa"></canvas><p id="say" role="status"></p></div>
+  <div class="panel">
+    <h2>Rumah Pet</h2>
+    <p>Geser untuk memutar, ketuk untuk menyapa.</p>
+    <div id="hpick" role="group" aria-label="Pilih pet"></div>
+    <h3 id="hname">Siu</h3><p id="hrole"></p>
+    <div class="care"><div><span>Kenyang</span><i><b id="m-kenyang"></b></i></div><div><span>Senang</span><i><b id="m-senang"></b></i></div><div><span>Energi</span><i><b id="m-energi"></b></i></div></div>
+    <div id="hact"><button data-a="elus">Elus</button><button data-a="makan">Kasih makan</button><button data-a="joget">Joget</button><button data-a="jurus" id="jurus">Jurus</button></div>
+  </div>
+</section>
+
+<section id="komik">
+  <h2>Siapa yang habisin kerupuk?</h2>
+  <p class="lead">Komik mini, enam panel.</p>
+  <ol>
+    <li><img src="img/komik-0.jpg" alt="Siu melongo di samping toples kosong pada malam hari" width="800" height="640" loading="lazy"><p class="tl">Aku kedip SEKALI, kerupuknya hilang!</p></li>
+    <li><img src="img/komik-1.jpg" alt="Siu menunjuk Dodo yang mengangkat tangan" width="800" height="640" loading="lazy"><p class="tr">Bukan aku! Aku kan takut gelap...</p></li>
+    <li><img src="img/komik-2.jpg" alt="Tapi angkat tangan di antara Dodo dan Siu" width="800" height="640" loading="lazy"><p class="tl">Tapi... kerupuk itu kan memang untuk dimakan?</p></li>
+    <li><img src="img/komik-3.jpg" alt="Rara berpose di panggung kuning" width="800" height="640" loading="lazy"><p class="tl">Sebelum ada tersangka, foto aku dulu.</p></li>
+    <li><img src="img/komik-4.jpg" alt="Bola sisik biru dikelilingi remah kerupuk" width="800" height="640" loading="lazy"><p class="tl sm">kriuk... kriuk...</p></li>
+    <li><img src="img/komik-5.jpg" alt="Semua mengelilingi Gili yang memegang kerupuk terakhir" width="800" height="640" loading="lazy"><p class="tl">GILI!! Oke, balapan. Yang kalah beli toples baru.</p></li>
+  </ol>
+  <button class="big" data-play>Ikut balapannya</button>
+</section>
+</main>
+
+<footer>
+  <img src="img/pet-gili.webp" alt="" loading="lazy">
+  <div><b>Nitronesia</b><p>Rekor dan pet-mu disimpan di browser ini saja. Tidak ada akun, tidak ada data yang dikirim.</p>
+  <nav><a href="#sirkuit">Balapan</a><a href="#geng">Geng</a><a href="#rumah">Rumah Pet</a><a href="#komik">Komik</a></nav></div>
+</footer>
+
+<div id="game" class="garage" hidden>
+  <div id="huds"></div><canvas id="map" aria-hidden="true"></canvas>
+  <div id="count" aria-live="assertive"></div><div id="title"></div>
+  <div id="top"><button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><b>Ke website</b></button><button id="xbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><b>Keluar</b></button><button id="pbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><b>Jeda</b></button><span></span><div class="lang" role="group" aria-label="Bahasa / Language"><button data-l="id" lang="id" title="Bahasa Indonesia">ID</button><button data-l="en" lang="en" title="English">EN</button></div><button class="mus"><i></i><i></i><i></i><i></i><span>Musik</span></button><button class="snd"><span>Suara aktif</span></button><button id="full">Layar penuh</button></div>
+  <div id="info"></div>
+  <div id="dock">
+    <div class="bar"><div id="tabs" role="tablist"><button role="tab" data-t="pet">Pet</button><button role="tab" data-t="kendaraan">Kendaraan</button><button role="tab" data-t="sirkuit">Sirkuit</button><button role="tab" data-t="mode">Mode</button></div><div id="who" class="seg" role="group" aria-label="Pemain"><button data-w="1">Pemain 1</button><button data-w="2">Pemain 2</button></div><div id="segs"></div></div>
+    <div class="low"><div id="cards"></div><button id="go">Gaspol!<small id="sel"></small></button></div>
+    <p id="help"><span class="k1"><kbd>W A S D</kbd> atau panah untuk jalan, tahan <kbd>Spasi</kbd> sambil belok untuk drift, <kbd>E</kbd> pakai item, <kbd>Esc</kbd> jeda atau keluar</span><span class="k2">Pemain 1: <kbd>W A S D</kbd>, drift <kbd>Q</kbd>, item <kbd>E</kbd>. Pemain 2: panah, drift <kbd>.</kbd>, item <kbd>/</kbd></span></p>
+  </div>
+  <div id="touch"><div><button data-k="l" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button data-k="r" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div><div><button data-k="brake" class="s">Rem</button><button data-k="item" class="s">Item</button><button data-k="drift">Drift</button></div></div>
+  <div id="res" role="dialog" aria-label="Hasil balapan"></div>
+  <div id="pausebox" role="dialog" aria-label="Jeda"><h2>Jeda dulu</h2><button data-r="lanjut" class="pri">Lanjut</button><button data-r="lagi">Ulang dari awal</button><button data-r="garasi">Ke garasi</button><button data-r="web">Keluar ke website</button></div>
+  <div id="wipe"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
