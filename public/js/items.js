@@ -1,0 +1,17 @@
+import * as THREE from 'three';
+import { C, merge, part, sph, cyl, cone, tor, rbox, tube, lathe, leaf, warp, rng } from './geo.js';
+import { PROPS } from './props.js';
+export const ITEMS = {
+  cabai: { name: 'Cabai Setan', note: 'Ngebut 2 detik' }, durian: { name: 'Durian', note: 'Jatuhkan di belakang' }, kelapa: { name: 'Kelapa', note: 'Kejar lawan di depan' }, kerupuk: { name: 'Kerupuk', note: 'Perisai renyah' }, esteh: { name: 'Es Teh', note: 'Bekukan semua lawan di depan' },
+};
+const PI = Math.PI, cache = {};
+const G = {
+  cabai: () => { const g = PROPS.cabai().clone(); g.translate(-.2, -2.1, 0); g.scale(.4, .4, .4); g.rotateZ(-.5); return g; },
+  durian: () => { const p = [part(sph(.72, 16, 12), ['#7FA52A', '#B9D44A'], [0, 0, 0], [0, 0, 0], [1, 1.15, 1]), part(cyl(.07, .09, .4, 8), '#8A6B3C', [0, 1, 0])], n = 90, q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0); for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996, v = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); p.push({ g: cone(.11, .26, 5), col: ['#8DB331', '#E3EE8A'], m: new THREE.Matrix4().compose(new THREE.Vector3(v.x * .76, v.y * .88, v.z * .76), q.setFromUnitVectors(up, v), new THREE.Vector3(1, 1, 1)) }); } return merge(p); },
+  kelapa: () => merge([part(sph(.62, 18, 14), ['#5E3218', '#A5693A']), ...[[-.2, .2], [.2, .2], [0, -.08]].map(([x, y]) => part(sph(.1, 8, 6), '#2A140A', [x, y, .55])), ...Array.from({ length: 14 }, (_, i) => part(cone(.03, .35, 4), '#C48A54', [Math.sin(i) * .3, .6, Math.cos(i) * .3], [Math.cos(i) * .6, 0, -Math.sin(i) * .6]))]),
+  kerupuk: () => { const g = new THREE.CylinderGeometry(.85, .85, .16, 40, 3); warp(g, v => { const a = Math.atan2(v.z, v.x), r = Math.hypot(v.x, v.z), k = 1 + .08 * Math.sin(a * 9); v.x *= k; v.z *= k; v.y += Math.sin(r * 9 + a * 2) * .07; }); const p = [part(g, '#FFE3A3', [0, 0, 0], [PI / 2, 0, 0])], w = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * PI * 6, r = .1 + i / 60 * .7; w.push([Math.cos(t) * r, Math.sin(t) * r, .1 + Math.sin(i) * .03]); } p.push(part(tube(w, .07, 110, 6), '#FFF6DC'), part(tube(w.map(q => [q[0], q[1], -q[2]]), .07, 110, 6), '#FFF6DC')); return merge(p); },
+  esteh: () => merge([part(lathe([[0, -.75], [.42, -.75], [.6, .6], [.55, .6], [0, .5]], 26), ['#A34A0E', '#F0A040']), part(lathe([[.6, .6], [.63, .7], [.55, .7], [.54, .55]], 26), '#fff'), ...[[-.18, .55, .1, .4], [.2, .6, -.1, 1], [.05, .55, .28, 2]].map(([x, y, z, r]) => part(rbox(.32, .32, .32, .06, 1), '#D8F4FF', [x, y, z], [r, r, 0])), part(cyl(.05, .05, 1.5, 10), '#FF4F7B', [.22, .55, .05], [0, 0, -.25]), part(cyl(.3, .3, .06, 20), '#FFE14D', [-.5, .72, 0], [0, 0, PI / 2])]),
+  kado: () => merge([part(rbox(1.35, 1.35, 1.35, .2, 2), ['#FF2F7E', '#FF7AB0']), part(rbox(.32, 1.4, 1.4, .1, 2), '#FFE14D'), part(rbox(1.4, 1.4, .32, .1, 2), '#FFE14D'), ...[-1, 1].map(s => part(tor(.24, .1, 8, 18), '#FFE14D', [s * .26, .86, 0], [0, 0, s * .5], [1.2, .8, 1]))]),
+  bintang: () => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2 + PI / 2, r = i % 2 ? .3 : .6; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } const g = new THREE.ExtrudeGeometry(s, { depth: .14, bevelEnabled: true, bevelSize: .09, bevelThickness: .09, bevelSegments: 1 }); return merge([part(g, ['#FFB300', '#FFF06A'], [0, 0, -.07])]); },
+};
+export const itemGeo = k => cache[k] ||= G[k]();
