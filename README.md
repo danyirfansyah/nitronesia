@@ -47,3 +47,34 @@ npx serve public
 | `public/js/app.js` | Halaman, garasi, dan HUD |
 
 Dibuat dengan [Three.js](https://threejs.org). Semua model 3D dibuat dari kode.
+
+## Emosi dan kepribadian pet
+
+Kode ada di `public/js/emotions/`. Semua hanya tampilan, tidak memengaruhi fisika atau hasil balapan.
+
+| Berkas | Isi |
+|---|---|
+| `personalities.js` | Watak tiap pet: tempo, ekspresi khas, reaksi, perilaku saat didiamkan |
+| `expressions.js` | Bentuk dasar 12 emosi |
+| `reactions.js` | Kejadian ke reaksi, prioritas, jeda, dan ambang suasana hati |
+| `controller.js` | Mesin emosi: kebutuhan, suasana, emosi, memori |
+| `behaviors.js`, `actions.js` | Gestur pendek dan aksi besar |
+| `face.js` | Mulut, alis, rona pipi, air mata |
+| `race.js` | Membaca keadaan balapan lalu memicu reaksi |
+| `dialogue.js` | Kalimat pet, Indonesia dan Inggris |
+
+## Teman yang ingat
+
+Pet mengingat pengalaman nyata bersama pemain dan bersikap berbeda karenanya. Tidak ada pengaruh ke laju, item, atau lawan.
+
+| Berkas | Isi |
+|---|---|
+| `core/events.js` | Daftar kejadian permainan dan pengirimnya |
+| `companion/memory.js` | Tonggak, episode (maksimal 40 per pet), hitungan, dan pencarian menurut konteks |
+| `companion/adaptation.js` | Keakraban, kedekatan, kebiasaan. Naik pelan, tidak pernah turun karena ditinggal |
+| `companion/controller.js` | Pemilik data tiap pet, penghubung ke mesin emosi |
+| `companion/dialogue.js`, `lines.js` | Kalimat dua bahasa dengan syarat, supaya pet tidak mengaku hal yang tidak terjadi |
+| `companion/persistence.js` | Simpanan `nitronesia-teman`, terpisah dari rekor lama |
+| `companion/journal.js` | Buku Cerita |
+
+Alat pengembang: buka situs dengan `?debug=emotions` atau `?debug=companion` (datanya terpisah dari data pemain). Tes: `node --test tests/*.mjs` (Node 22+).
