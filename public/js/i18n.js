@@ -1,5 +1,6 @@
 // Dua bahasa. Kode lain tetap menulis bahasa Indonesia; berkas ini menerjemahkan teks yang tampil saat mode EN.
 // Tambah kalimat baru: cukup isi pasangan 'Indonesia': 'English' di bawah.
+import { PAIRS } from './emotions/dialogue.js';
 const KEY = 'nitronesia-bahasa';
 const D = {
   // menu + halaman depan
@@ -35,6 +36,7 @@ const D = {
   'Keluar': 'Exit', 'Jeda': 'Pause', 'Jeda dulu': 'Paused', 'Mau keluar?': 'Leave the race?', 'Lanjut': 'Resume', 'Ulang dari awal': 'Restart', 'Ke garasi': 'To garage', 'Keluar ke website': 'Exit to website', 'GAS!': 'GO!', 'km/j': 'km/h', 'FINIS!': 'FINISH!', 'Putar balik!': 'Wrong way!', 'Beku!': 'Frozen!', 'Aduh!': 'Ouch!', 'Putaran terakhir!': 'Final lap!', 'Rem': 'Brake', 'Drift': 'Drift', 'Belok kiri': 'Turn left', 'Belok kanan': 'Turn right', 'Hasil balapan': 'Race results',
   'Rekor baru!': 'New record!', 'Belum pecah': 'Record still stands', 'Coba lagi': 'Try again', 'Total': 'Total', 'Piala jadi milikmu!': 'The cup is yours!', 'Berhenti': 'Quit cup', 'Juara satu!': 'First place!', 'Balapan lagi': 'Race again',
 };
+Object.assign(D, PAIRS); // kalimat pet per kejadian
 const nth = n => n + (['', 'st', 'nd', 'rd'][n] || 'th');
 const R = [ // kalimat yang berisi nama atau angka
   [/^Pilih (.+)$/, a => `Pick ${a}`], [/^Putaran (\d+)\/(\d+)$/, (a, b) => `Lap ${a}/${b}`], [/^Putaran (\d+)$/, a => `Lap ${a}`], [/^Posisi (\d)\. Salah angin\.$/, a => `${nth(a)} place. Blame the wind.`], [/^Posisi (\d)$/, a => `${nth(a)} place`], [/^Naik podium, posisi (\d)$/, a => `On the podium, ${nth(a)} place`], [/^Juara (\d)$/, a => `${nth(a)} overall`],
@@ -42,6 +44,7 @@ const R = [ // kalimat yang berisi nama atau angka
   [/^(.+) \(kamu\)$/, a => `${a} (you)`], [/^(.+) \(juara (\d)\)$/, (a, b) => `${t(a)} (best: ${nth(b)})`], [/^\+ (.+)$/, a => `+ ${t(a)}`], [/^(.+)! Kriuk\.$/, a => `${t(a)}! Crunch.`], [/^(\d) dari 5$/, a => `${a} out of 5`], [/^Pemandangan (.+)$/, a => `View of ${t(a)}`], [/^Panggil (.+)$/, a => `Call ${a}`], [/^(\w+), (\w+) dari Geng Nitronesia$/, (a, b) => `${a}, a ${t(b[0].toUpperCase() + b.slice(1)).toLowerCase()} from the Nitronesia Gang`],
   [/^(\w+)\. (.+)\.$/, (a, b) => D[a] && D[b] ? `${D[a]}. ${D[b]}.` : null], [/^(.+)\.$/, a => D[a] ? D[a] + '.' : null],
 ];
+export const learn = (id, en) => { D[id] = en; return id; }; // kalimat yang dirakit saat main (nama sirkuit, angka) mendaftarkan terjemahannya sendiri
 export const missing = new Set();
 export function t(s) { if (Object.hasOwn(D, s)) return D[s]; for (const [r, f] of R) { const m = s.match(r); if (m) { const o = f(...m.slice(1)); if (o) return o; } } missing.add(s); return s; }
 
